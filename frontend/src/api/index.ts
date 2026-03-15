@@ -7,9 +7,10 @@
  * - Statistics query hooks
  * - StatFin table browsing hooks
  * - Fetch configuration hooks
+ * - PDF export hooks and utilities
  *
  * @example
- * import { useDatasets, useStatistics, useStatFinTables, apiClient } from '@/api';
+ * import { useDatasets, useStatistics, useStatFinTables, useExportPDF, apiClient } from '@/api';
  */
 
 // API client and utilities
@@ -56,3 +57,11 @@ export {
   type StatFinTableListParams,
   type FetchConfigListParams,
 } from './fetch-config';
+
+// PDF export hooks and utilities
+export {
+  useExportPDF,
+  exportPDFReport,
+  downloadPDF,
+  type ExportPDFOptions,
+} from './export';
