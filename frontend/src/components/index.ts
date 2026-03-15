@@ -36,3 +36,11 @@ export type { FetchConfigListProps } from './FetchConfigList';
 // Dataset selection components
 export { DatasetSelector, createDatasetColorMap, getDatasetColor, DATASET_COLORS } from './DatasetSelector';
 export type { DatasetSelectorProps, DatasetColorMap } from './DatasetSelector';
+
+// Filter panel components
+export { FilterPanel } from './FilterPanel';
+export type { FilterPanelProps } from './FilterPanel';
+
+// Export components
+export { ExportPDFButton } from './ExportPDFButton';
+export type { ExportPDFButtonProps, PDFOrientation } from './ExportPDFButton';
