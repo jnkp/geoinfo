@@ -228,7 +228,6 @@ export async function captureChartImage(
 
   try {
     // Dynamically import html2canvas to avoid bundling if not used
-    // @ts-expect-error html2canvas is an optional dependency
     const html2canvas = (await import('html2canvas')).default;
 
     const canvas = await html2canvas(element, {
