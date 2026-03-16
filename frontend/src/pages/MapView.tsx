@@ -12,6 +12,7 @@
 
 import { useState } from 'react';
 import { useStatistics } from '../api';
+import { ExportPDFButton } from '../components/ExportPDFButton';
 
 /**
  * Region level selector for different geographic granularities
@@ -187,6 +188,13 @@ export default function MapView() {
     <div className="page">
       <div className="flex justify-between items-center mb-4">
         <h2 style={{ marginBottom: 0 }}>Map View</h2>
+        <ExportPDFButton
+          title="Map View"
+          chartData={statistics?.items ?? []}
+          datasetName={null}
+          defaultOrientation="landscape"
+          disabled={isLoading || !statistics?.items?.length}
+        />
       </div>
 
       <p className="text-muted" style={{ marginBottom: 'var(--spacing-4)' }}>
