@@ -17,6 +17,7 @@ import { FilterProvider, useFilterContext } from '../context/FilterContext';
 import { FilterPanel } from '../components/FilterPanel';
 import { DataChart } from '../components/DataChart';
 import { DatasetSelector, createDatasetColorMap } from '../components/DatasetSelector';
+import { ExportPDFButton } from '../components/ExportPDFButton';
 import type { StatisticListResponse } from '../types/api';
 
 // =============================================================================
@@ -194,6 +195,13 @@ function DashboardContent() {
     <div className="page">
       <div className="flex justify-between items-center mb-4">
         <h2 style={{ marginBottom: 0 }}>Dashboard</h2>
+        <ExportPDFButton
+          title={chartTitle}
+          datasetName={selectedDatasetIds.length === 1 ? chartTitle : null}
+          chartData={primaryData}
+          size="md"
+          showOrientationSelector={true}
+        />
       </div>
 
       {/* Summary Cards */}

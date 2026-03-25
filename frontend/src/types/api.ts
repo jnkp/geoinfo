@@ -433,3 +433,41 @@ export interface StatFinTableMetadata {
   /** Data source information */
   source: string | null;
 }
+
+// =============================================================================
+// PDF Export Types
+// =============================================================================
+
+/** Interface for PDF export request */
+export interface PDFExportRequest {
+  /** Report title displayed in the PDF header */
+  title: string;
+  /** Page orientation: 'landscape' or 'portrait' */
+  orientation: 'landscape' | 'portrait';
+  /** Name of the dataset being analyzed */
+  dataset_name?: string | null;
+  /** Applied filters as key-value pairs */
+  filters: Record<string, string | number | null>;
+  /** Base64-encoded chart image from frontend visualization */
+  chart_image?: string | null;
+  /** Base64-encoded map image from frontend visualization */
+  map_image?: string | null;
+  /** Data summary table rows with column headers and values */
+  statistics_summary: Array<Record<string, unknown>>;
+  /** Optional custom header text for institutional branding */
+  custom_header?: string | null;
+}
+
+/** Interface for PDF export response */
+export interface PDFExportResponse {
+  /** Base64-encoded PDF file data for immediate download */
+  pdf_data: string;
+  /** Size of the generated PDF file in bytes */
+  file_size_bytes: number;
+  /** Suggested filename for the PDF download */
+  filename: string;
+  /** Timestamp when the PDF was generated */
+  generated_at: string;
+  /** Time taken to generate the PDF in milliseconds */
+  generation_time_ms?: number | null;
+}
