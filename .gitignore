@@ -13,3 +13,6 @@ logs/
 .venv/
 venv/
 env/
+
+# Auto Claude generated files
+logs/security/
