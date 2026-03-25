@@ -29,3 +29,8 @@ pnpm-debug.log*
 
 # Testing
 coverage
+
+# TypeScript build info
+*.tsbuildinfo
+*.d.ts.map
+vite.config.d.ts
